@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#6d7d54">
+<meta name="description" content="A simple Christian Bible study companion to read, reflect, pray and grow.">
+<link rel="manifest" href="manifest.json">
+<title>My Bible Study</title>
+<style>
+:root{--bg:#f7f3ea;--card:#fffdf8;--ink:#29251f;--muted:#756e63;--accent:#6d7d54;--line:#e7dfd0;--soft:#fbf7ee}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{padding:28px 20px 24px;background:linear-gradient(135deg,#e9dfc9,#f8f5ed);border-bottom:1px solid var(--line)}
+h1{margin:0 0 6px;font-size:31px}h2{margin:0 0 10px}.tag{color:var(--muted);font-size:16px}
+main{max-width:900px;margin:auto;padding:16px}.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px}
+button{border:0;border-radius:13px;padding:13px 9px;background:#eee7d9;color:var(--ink);font-weight:750;font-size:14px;cursor:pointer}
+button.active,.primary{background:var(--accent);color:white}.card{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:17px;margin-bottom:12px;box-shadow:0 2px 10px #4d3d1b0b}
+.muted{color:var(--muted);line-height:1.55}.progress{height:11px;background:#e5dfd3;border-radius:20px;overflow:hidden}.bar{height:100%;background:var(--accent);width:0;transition:width .2s}
+.day{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
+.day:first-child{border-top:0}.reading{font-weight:700}.completed .reading{text-decoration:line-through;opacity:.55}
+details{margin-top:6px}summary{cursor:pointer;font-weight:800;padding:10px 0}.quote{padding:14px;border-left:4px solid #d9c7a0;background:var(--soft);border-radius:8px;line-height:1.6}
+textarea{width:100%;min-height:170px;border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit;background:#fffefa}
+.install{display:none;margin-bottom:12px}.small{font-size:13px;color:var(--muted)}footer{text-align:center;color:var(--muted);padding:30px 10px;font-size:13px}
+@media(max-width:520px){.tabs button{font-size:13px;padding:12px 5px}h1{font-size:28px}}
+</style>
+</head>
+<body>
+<header>
+<h1>📖 My Bible Study</h1>
+<div class="tag">A simple place to read, reflect, pray, and grow.</div>
+</header>
+<main>
+<div id="installBox" class="card install">
+<b>📱 Install My Bible Study</b>
+<p class="small">Add it to your phone's home screen for an app-like experience.</p>
+<button class="primary" id="installBtn">Install App</button>
+</div>
+
+<nav class="tabs">
+<button data-tab="plan" class="active">30-Day Plan</button>
+<button data-tab="study">Study Guide</button>
+<button data-tab="notes">My Notes</button>
+<button data-tab="prayers">🙏 Prayers</button>
+</nav>
+
+<section id="plan">
+<div class="card">
+<h2>Your reading journey</h2>
+<p class="muted">Start with John, then Psalms and Proverbs. The goal is understanding, not rushing.</p>
+<div class="progress"><div class="bar" id="bar"></div></div>
+<p class="small" id="progressText">0 of 30 days completed</p>
+</div>
+<div class="card">
+<h2>🌱 Today's Study</h2>
+<p id="todayText" class="muted"></p>
+<button class="primary" id="todayBtn">Mark Today's Reading Complete</button>
+</div>
+<div id="planList"></div>
+</section>
+
+<section id="study" hidden>
+<div class="card"><h2>🧠 How to Study Each Chapter</h2>
+<ol>
+<li><b>Pray</b> — Ask God for wisdom and understanding.</li>
+<li><b>Read</b> — Read slowly in a Bible translation you understand.</li>
+<li><b>Observe</b> — What is happening? Who is speaking? What is the context?</li>
+<li><b>Understand</b> — What does this teach about God, Jesus, people, faith, or life?</li>
+<li><b>Apply</b> — What can you believe, change, practice, or pray about?</li>
+</ol></div>
+<div class="card"><h2>Three questions</h2><p>1. What is happening in this passage?</p><p>2. What does this teach me about God or Jesus?</p><p>3. What can I apply to my life?</p></div>
+</section>
+
+<section id="notes" hidden>
+<div class="card"><h2>📝 My Bible Journal</h2><p class="muted">Your notes save automatically on this device.</p>
+<textarea id="notes" placeholder="Write what you learned, questions, prayers, or things you want to remember…"></textarea></div>
+</section>
+
+<section id="prayers" hidden>
+<div class="card"><h2>🙏 Prayer Before Bible Study</h2><div class="quote">Father God, thank You for giving me another day and for allowing me to spend time in Your Word. Please open my heart and mind as I read. Give me wisdom to understand what You are teaching me, courage to obey it, and a heart that grows closer to You. In Jesus' name, Amen.</div></div>
+<div class="card"><h2>🌅 Morning Prayer</h2><div class="quote">Lord, thank You for this new day. Guide my thoughts, words, decisions, and actions. Help me treat people with kindness, stay close to You, and remember Your presence throughout the day. Give me strength for whatever comes. In Jesus' name, Amen.</div></div>
+<div class="card"><h2>🌙 Night Prayer</h2><div class="quote">Heavenly Father, thank You for carrying me through today. Forgive me where I have fallen short and help me learn from my mistakes. Give me peace tonight and prepare my heart to follow You again tomorrow. In Jesus' name, Amen.</div></div>
+<div class="card"><h2>🕊️ Prayer for Understanding</h2><div class="quote">Lord, help me not only to read Your Word but to understand it. Give me wisdom to understand the context and meaning, and humility when I don't understand something. Amen.</div></div>
+<div class="card"><h2>✍️ My Prayer</h2><textarea id="prayer" placeholder="Write your own prayer here…"></textarea><p class="small">Saved automatically on this device.</p></div>
+</section>
+<footer>My Bible Study • Built for personal study and reflection</footer>
+</main>
+<script>
+const plan=[];
+for(let i=1;i<=21;i++) plan.push({day:i,reading:`John ${i}`});
+[1,23,27,34,51,91].forEach((p,i)=>plan.push({day:i+22,reading:`Psalm ${p}`}));
+[1,2,3].forEach((p,i)=>plan.push({day:i+28,reading:`Proverbs ${p}`}));
+
+const key="myBibleStudy";
+let state=JSON.parse(localStorage.getItem(key)||'{"done":[],"notes":"","prayer":""}');
+if(!Array.isArray(state.done)) state.done=[];
+
+const save=()=>localStorage.setItem(key,JSON.stringify(state));
+const render=()=>{
+  const list=document.getElementById("planList"); list.innerHTML="";
+  plan.forEach((item,i)=>{
+    const c=document.createElement("div"); c.className="card"+(state.done.includes(i)?" completed":"");
+    const row=document.createElement("div"); row.className="day";
+    row.innerHTML=`<div><div class="small">Day ${item.day}</div><div class="reading">${item.reading}</div></div>`;
+    const cb=document.createElement("input"); cb.type="checkbox"; cb.checked=state.done.includes(i); cb.style.width="24px"; cb.style.height="24px";
+    cb.addEventListener("change",()=>{state.done=cb.checked?[...new Set([...state.done,i])]:state.done.filter(x=>x!==i);save();render();});
+    row.appendChild(cb);c.appendChild(row);list.appendChild(c);
+  });
+  const pct=state.done.length/30*100;
+  document.getElementById("bar").style.width=pct+"%";
+  document.getElementById("progressText").textContent=`${state.done.length} of 30 days completed (${Math.round(pct)}%)`;
+  const next=plan.findIndex((_,i)=>!state.done.includes(i));
+  const idx=next<0?29:next;
+  document.getElementById("todayText").textContent=next<0?"🎉 You completed the 30-day plan!":`Your next reading is Day ${plan[idx].day}: ${plan[idx].reading}.`;
+  document.getElementById("todayBtn").textContent=next<0?"Start Again from Day 1":"Mark Today's Reading Complete";
+  document.getElementById("todayBtn").onclick=()=>{if(next<0){state.done=[]}else{state.done=[...new Set([...state.done,idx])]}save();render();};
+};
+document.querySelectorAll(".tabs button").forEach(btn=>btn.onclick=()=>{
+ document.querySelectorAll("main section").forEach(s=>s.hidden=true);
+ document.getElementById(btn.dataset.tab).hidden=false;
+ document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));btn.classList.add("active");
+});
+const notes=document.getElementById("notes"), prayer=document.getElementById("prayer");
+notes.value=state.notes; prayer.value=state.prayer;
+notes.oninput=()=>{state.notes=notes.value;save()}; prayer.oninput=()=>{state.prayer=prayer.value;save()};
+render();
+
+let deferredPrompt;
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredPrompt=e;document.getElementById("installBox").style.display="block";});
+document.getElementById("installBtn").onclick=async()=>{
+ if(!deferredPrompt)return;
+ deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt=null;
+ document.getElementById("installBox").style.display="none";
+};
+if("serviceWorker" in navigator) window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+</script>
+</body>
+</html>
